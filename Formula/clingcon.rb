@@ -7,9 +7,10 @@ class Clingcon < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:  "4ac8a8f95f65a29707ae436fab8608176e3fd82d7d03a6e4e725992e16c3fcfe"
-    sha256 cellar: :any, x86_64_linux: "86fb257b2de9bcf8bddafb62e8e2db198e5f8500b936c9b3dd22895dd2f5cf7b"
+    rebuild 2
+    manifest_sha256 "b06c435da5f86d9bfb95baf549223b0ff5b9ed2afc65e55798af336b4677dad0"
+    sha256 cellar: :any, arm64_tahoe:  "314cd017e472d06f7d6213e389a03323f55b5b816baebd8e59011159392e783d"
+    sha256 cellar: :any, x86_64_linux: "e173cf6656df1de9810af9186f95917029f80f4bbf4e5e0b824c05aaf43f43d1"
   end
 
   depends_on "cmake" => :build
