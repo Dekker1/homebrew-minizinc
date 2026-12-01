@@ -6,6 +6,11 @@ class Flatzingo < Formula
   sha256 "e43f007075cc5975e82e1256c48a957b2d57b0e1183ab7d6b9c79bf0c512982b"
   license "MIT"
 
+  # Upstream tags are named after the MiniZinc Challenge year and carry no version.
+  livecheck do
+    skip "No version information in upstream tags"
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
     rebuild 1
