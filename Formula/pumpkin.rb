@@ -7,8 +7,9 @@ class Pumpkin < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "94446ce851bcf6d0366f4702c6873296d8d0b31dfe84f65f2a321e03bcb7bc67"
-    sha256 cellar: :any,                 x86_64_linux: "45879b492adfdab54f91a58d7f4bf62b29cffad087a9d3ed5c5268870354e44b"
+    manifest_sha256 "1d8fc34dad614f8afbec82d1c582ee56327aa59dfaec8026daa18f32ea69dfff"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "836218547559a048f75531173c47ca363461ecc50c18d6079b06b680310f8f0a"
+    sha256 cellar: :any,                 x86_64_linux: "4fce6f07ba96c800383b87090f80811e40fe984ac9b02fa1bc5c5e3d31319d72"
   end
 
   depends_on "rust" => :build
