@@ -23,8 +23,9 @@ class Clingcon < Formula
   end
 
   def install
+    site_packages = prefix/Language::Python.site_packages(python)
     system "cmake", "-S", ".", "-B", "build",
-           "-DPYCLINGCON_INSTALL_DIR=#{prefix/Language::Python.site_packages(python)}/lib/python3.9/site-packages",
+           "-DPYCLINGCON_INSTALL_DIR=#{site_packages}/lib/python3.9/site-packages",
            *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
