@@ -35,16 +35,16 @@ class Clingcon < Formula
   test do
     assert_match(/clingcon version/, shell_output("#{bin}/clingcon --help").strip)
 
-    # TODO: This is a better test, but clingcon exits 10 even though it finishes correctly
-    # (testpath/"queens.lp").write <<~EOS
-    #   #const n = 4.
-    #   p(1..n).
-    #   &dom { 1..n } = q(N) :- p(N).
-    #   &distinct { q(N)+0 : p(N) }.
-    #   &distinct { q(N)-N : p(N) }.
-    #   &distinct { q(N)+N : p(N) }.
-    # EOS
+    (testpath/"queens.lp").write <<~EOS
+      #const n = 4.
+      p(1..n).
+      &dom { 1..n } = q(N) :- p(N).
+      &distinct { q(N)+0 : p(N) }.
+      &distinct { q(N)-N : p(N) }.
+      &distinct { q(N)+N : p(N) }.
+    EOS
 
-    # assert_match(/SATISFIABLE/, shell_output("#{bin}/clingcon queens.lp").strip)
+    # clingcon exits with 10 when the program is satisfiable
+    assert_match(/SATISFIABLE/, shell_output("#{bin}/clingcon queens.lp", 10).strip)
   end
 end
