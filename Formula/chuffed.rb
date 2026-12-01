@@ -8,10 +8,9 @@ class Chuffed < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "3cf1d7625618fa86eb4a07e7bd0f9fc5a7ff58b0717844806997e7392fc74993"
-    sha256 cellar: :any_skip_relocation, sequoia:      "1fe6d533282540b65b7868c769f573f6b67a219cc7204d1c7ba993085ed29098"
-    sha256 cellar: :any,                 x86_64_linux: "64701e15a33dc90e2870cffeed57ebb07d1426d7f4ad0995fa6be85f16aed52a"
+    manifest_sha256 "0d6b6e00b85b7d6484caa23e2a3109387cd24deaee02c2d622a968b8751249c1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "e8fb429b5dbbb18e3c36c10f202aaa47bb66995bbd1a1a48ae4156010928e751"
+    sha256 cellar: :any,                 x86_64_linux: "8934038ebde294005656836b86ff1f21170c9fd0a2787327e369b105dc0575cb"
   end
 
   depends_on "cmake" => :build
