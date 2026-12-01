@@ -1,3 +1,4 @@
+# brew tap-new uses this file to generate a PR test workflow for the new tap
 name: brew test-bot
 
 on:
@@ -16,7 +17,7 @@ jobs:
   test-bot:
     strategy:
       matrix:
-        os: [ macos-15-intel, macos-26 ]
+        os: [ macos-26 ]
         include:
           - os: ubuntu-latest
             container:
