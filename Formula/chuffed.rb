@@ -1,8 +1,8 @@
 class Chuffed < Formula
   desc "Lazy clause generation FlatZinc solver"
   homepage "https://github.com/chuffed/chuffed"
-  url "https://github.com/chuffed/chuffed/archive/refs/tags/0.13.2.tar.gz"
-  sha256 "39426a580690759ecf77ec5704caf5f2e21d41ff0aa09028827f5156bf5cb978"
+  url "https://github.com/chuffed/chuffed/archive/refs/tags/0.14.0.tar.gz"
+  sha256 "8f0da88d498bc610d894b784da59f87e1e7570fe017dd7249cc90f6ae81f1267"
   license "MIT"
   head "https://github.com/chuffed/chuffed.git", branch: "master"
 
