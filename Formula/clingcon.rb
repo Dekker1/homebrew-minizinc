@@ -1,8 +1,8 @@
 class Clingcon < Formula
   desc "Answer set solver for constraint logic programs built upon clingo"
   homepage "https://potassco.org/"
-  url "https://github.com/potassco/clingcon/archive/refs/tags/v5.2.1.tar.gz"
-  sha256 "ff17294757f3f3f2420acd2145fe9cb039b9aaeace428f546fee3896b00ef724"
+  url "https://github.com/potassco/clingcon/archive/refs/tags/v5.2.2.tar.gz"
+  sha256 "0a8de42d7a0b7456b48bd40c2abcf5ba4cac7fe555430bf390e3c9609e9d729f"
   license "MIT"
 
   bottle do
