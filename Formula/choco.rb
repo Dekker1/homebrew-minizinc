@@ -55,7 +55,7 @@ end
 
 __END__
 diff --git a/parsers/src/main/minizinc/fzn-choco.py b/parsers/src/main/minizinc/fzn-choco.py
-index 9965727..711dc16 100644
+index c18dfdb..68e8915 100644
 --- a/parsers/src/main/minizinc/fzn-choco.py
 +++ b/parsers/src/main/minizinc/fzn-choco.py
 @@ -1,3 +1,5 @@
@@ -64,13 +64,25 @@ index 9965727..711dc16 100644
  # Compilation mode, support OS-specific options
  # nuitka-project: --onefile
  # nuitka-project: --remove-output
-@@ -107,7 +109,8 @@ if args.cp_profiler:
+@@ -112,7 +114,10 @@ if args.time_limit:
+ if args.number_solutions:
+     NB_SOLUTIONS = args.number_solutions
+
+-arguments = f'-limit=[{TIME_LIMIT},{NB_SOLUTIONS}sols] -lvl {LOG_LEVEL}'
++limits = [f'{NB_SOLUTIONS}sols']
++if TIME_LIMIT >= 0:
++    limits.insert(0, str(TIME_LIMIT))
++arguments = f'-limit=[{",".join(limits)}] -lvl {LOG_LEVEL}'
+
+ if args.all_solutions:
+     arguments += ' -a'
+@@ -129,7 +134,8 @@ if args.cp_profiler:
  if args.lazy_clause_generation:
      arguments += ' -lcg'
 
--cmd = f'java {args.jvm_args} -cp {args.jar_file} org.chocosolver.parser.flatzinc.ChocoFZN {args.fzn_file} {arguments}'
+-cmd = f'java {args.jvm_args} -cp "{args.jar_file}" org.chocosolver.parser.flatzinc.ChocoFZN {args.fzn_file} {arguments}'
 +os.environ.setdefault("JAVA_HOME", "HOMEBREW_JAVA_HOME")
-+cmd = f'${{JAVA_HOME}}/bin/java {args.jvm_args} -cp {args.jar_file} org.chocosolver.parser.flatzinc.ChocoFZN {args.fzn_file} {arguments}'
++cmd = f'${{JAVA_HOME}}/bin/java {args.jvm_args} -cp "{args.jar_file}" org.chocosolver.parser.flatzinc.ChocoFZN {args.fzn_file} {arguments}'
 
  # if __lvl__ == 'INFO':
  #cprint(f'Running command: {cmd}')
