@@ -3,8 +3,8 @@ class Choco < Formula
 
   desc "Open-Source Java library for Constraint Programming and FlatZinc solver"
   homepage "https://choco-solver.org"
-  url "https://github.com/chocoteam/choco-solver/archive/refs/tags/v6.0.1.tar.gz"
-  sha256 "e246f1632d94aa40de6dd60a7e4b8219b69a5febe26df77a50bc3211e2259bb8"
+  url "https://github.com/chocoteam/choco-solver/archive/refs/tags/v6.0.3.tar.gz"
+  sha256 "596ece7494e80087d7c5b53c4ae50774d610ba9aa5613a389a922cb575748bdd"
   license "BSD-4-Clause"
   head "https://github.com/chocoteam/choco-solver.git", branch: "master"
 
