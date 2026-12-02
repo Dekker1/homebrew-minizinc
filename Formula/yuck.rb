@@ -10,9 +10,9 @@ class Yuck < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "053b2105ab071b60e4f092d083511559bc48146aa4a9a09a5f90baf70d07616f"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "30ebbce20ef1c9f39e93d50ed66638ad3bc782a7ff3f8663b2137121fd94f9a2"
+    manifest_sha256 "1fcb021863ba5bad90a28e1e7bb400c3e7dabe2cb28e0ca19cc682dcda3e51c4"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "76458b7ee99ac142430103923f291e8d40331ad959f9e6c5c23fdb0ae55651d4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "217e33c2b80f99ba506be9396d86d3f5a06a5fdd4ff1aa87b93c6eaba2b39036"
   end
 
   depends_on "minizinc" => :test
