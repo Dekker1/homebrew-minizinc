@@ -5,6 +5,12 @@ class Huub < Formula
   sha256 "028abbbf3361bb2ec0cfb51b0f5b7a266a1c9b6e8834dc2d30f595e496779f65"
   license "MPL-2.0"
 
+  # Upstream also has tags such as `pub/CP2025`.
+  livecheck do
+    url :stable
+    regex(/^huub[._-]v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
     sha256 cellar: :any_skip_relocation, arm64_tahoe:  "12282c897277f8384aea98ccb81798fd100cc8bb2c46cc6a8391b47bcfa3c6b0"
