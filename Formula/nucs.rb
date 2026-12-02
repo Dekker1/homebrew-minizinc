@@ -17,6 +17,7 @@ class Nucs < Formula
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
+  depends_on "minizinc" => :test
   depends_on "llvm@22"
   depends_on "python@3.15"
 
@@ -96,5 +97,16 @@ class Nucs < Formula
     output = shell_output("#{bin}/fzn-nucs test.fzn")
     assert_match "x = 1;", output
     assert_match "----------", output
+
+    (testpath/"test.mzn").write <<~EOS
+      include "globals.mzn";
+      array[1..4] of var 1..4: q;
+      constraint all_different(q);
+      constraint all_different([q[i] + i | i in 1..4]);
+      constraint all_different([q[i] - i | i in 1..4]);
+      constraint q[1] = 2;
+      solve satisfy;
+    EOS
+    assert_match "q = [2, 4, 1, 3];", shell_output("minizinc --solver org.nucs.nucs test.mzn")
   end
 end

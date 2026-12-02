@@ -14,6 +14,7 @@ class Chuffed < Formula
   end
 
   depends_on "cmake" => :build
+  depends_on "minizinc" => :test
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
@@ -27,5 +28,16 @@ class Chuffed < Formula
       solve satisfy;
     EOS
     assert_equal "----------", shell_output("#{bin}/fzn-chuffed test.fzn").strip
+
+    (testpath/"test.mzn").write <<~EOS
+      include "globals.mzn";
+      array[1..4] of var 1..4: q;
+      constraint all_different(q);
+      constraint all_different([q[i] + i | i in 1..4]);
+      constraint all_different([q[i] - i | i in 1..4]);
+      constraint q[1] = 2;
+      solve satisfy;
+    EOS
+    assert_match "q = [2, 4, 1, 3];", shell_output("minizinc --solver org.chuffed.chuffed test.mzn")
   end
 end

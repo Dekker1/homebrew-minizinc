@@ -19,6 +19,8 @@ class FznPicat < Formula
     sha256 cellar: :any,                 x86_64_linux: "00aa598fcdde629b2f480e4d7801bfb2c44767896b784f1620c8f4c176cf5a53"
   end
 
+  depends_on "minizinc" => :test
+
   # The solver configuration and the MiniZinc library live in a separate repository.
   resource "fzn_picat" do
     url "https://github.com/nfzhou/fzn_picat/archive/a4baee3bbac1fb59b25506b8ee63cbc941868724.tar.gz"
@@ -67,5 +69,16 @@ class FznPicat < Formula
     output = shell_output("#{bin}/fzn-picat test.fzn")
     assert_match "x = 1;", output
     assert_match "----------", output
+
+    (testpath/"test.mzn").write <<~EOS
+      include "globals.mzn";
+      array[1..4] of var 1..4: q;
+      constraint all_different(q);
+      constraint all_different([q[i] + i | i in 1..4]);
+      constraint all_different([q[i] - i | i in 1..4]);
+      constraint q[1] = 2;
+      solve satisfy;
+    EOS
+    assert_match "q = [2, 4, 1, 3];", shell_output("minizinc --solver org.picat-lang.picat test.mzn")
   end
 end
