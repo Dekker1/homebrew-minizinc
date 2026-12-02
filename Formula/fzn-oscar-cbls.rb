@@ -14,9 +14,9 @@ class FznOscarCbls < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "9e8ae2397e6fad3a199b0f2ed4acd69edfc1c743358edea451d0e5cad6bb5101"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "dd5b1d9b2f47791e2abed7f10a7b81787152f901b15048f39dd380701862a95f"
+    manifest_sha256 "6ab32fa4dc61690fe8066e6fa2d1c6dc97d11d36c4797e92569f76671caf7a09"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "6d439b5e908c75bf5f33f1312164587643991905f8fd2344a58315f4da7faa4d"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "b5cb247fd676cc6226bf6e39cd7622e04651f1ae52a59b0d52f66fe9731ae63d"
   end
 
   # The build pins sbt 1.3.4. Its Scala 2.12.10 compiler fails on JDK 27 with
