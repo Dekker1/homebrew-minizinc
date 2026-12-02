@@ -9,9 +9,9 @@ class Geas < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "e791e6c88d796e9b159edca1385afcfca47a56f3fbb54a16168f351651e61565"
-    sha256 cellar: :any,                 x86_64_linux: "0636b73b5986b82df909a49ab5ccb7d2246b85cf98856163d204c59684adef3e"
+    manifest_sha256 "a26d6cd62eeb35e93f561092be66d4e7403097d30465d529794e988f8cb878b5"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "11b49c061f882275368ddc74ef84e47d90e439e48e58658f387f6275d8bd4a9d"
+    sha256 cellar: :any,                 x86_64_linux: "eead6711972415daded10bbeaeb6f852e4975c6481eb13bda4425fe780fb6a29"
   end
 
   depends_on "opam" => :build
