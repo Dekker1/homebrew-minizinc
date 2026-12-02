@@ -8,6 +8,13 @@ class Nucs < Formula
   license "MIT"
   head "https://github.com/yangeorget/nucs.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/dekker1/minizinc"
+    manifest_sha256 "53a5dcb737a84571fd039bac268d4bd4395f7eead08af49b6ae7503a11c56748"
+    sha256 cellar: :any, arm64_tahoe:  "b3631bce649fad435f7ad0d7136c45ceb2c898b5f0eff20dd0c09e0994495249"
+    sha256 cellar: :any, x86_64_linux: "dca2829dd566a0681674695d90ebe7dab4d6a541a03459aa48b65bf4cba222c7"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :build
   depends_on "llvm@22"
