@@ -1,11 +1,10 @@
 class Findmus < Formula
   desc "Tool to find minimal unsatisfiable subsets of constraints in a MiniZinc instance"
-  homepage "https://gitlab.com/minizinc/FindMUS"
-  url "https://gitlab.com/minizinc/FindMUS.git",
-    revision: "d986e4e114a11eddb7def41837f900e00845a800"
-  version "0.7.0"
+  homepage "https://github.com/MiniZinc/FindMUS"
+  url "https://github.com/MiniZinc/FindMUS/archive/refs/tags/2.11.0.tar.gz"
+  sha256 "728dbc58fbd07885055c665826e176d16a09b1420b31c60efa2f0b3dff588544"
   license "MPL-2.0"
-  head "https://gitlab.com/minizinc/FindMUS.git", branch: "master"
+  head "https://github.com/MiniZinc/FindMUS.git", branch: "develop"
 
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
@@ -15,8 +14,8 @@ class Findmus < Formula
   end
 
   depends_on "cmake" => :build
-  # cbc, cgl, clp, coinutils, gecode and osi are minizinc dependencies that the
-  # findmus binary links against transitively.
+  # cbc, cgl, clp, coinutils, gecode, osi and qtbase are minizinc dependencies
+  # that the findmus binary links against transitively.
   depends_on "cbc"
   depends_on "cgl"
   depends_on "clp"
@@ -24,11 +23,19 @@ class Findmus < Formula
   depends_on "gecode"
   depends_on "minizinc"
   depends_on "osi"
+  depends_on "qtbase"
 
   def install
     system "cmake", "-S", ".", "-B", "build", *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
+
+    # findMUS looks for the MiniZinc standard library next to its own binary
+    # and ignores `--stdlib-dir` for its internal solver, so point it at the
+    # library of the `minizinc` formula.
+    libexec.install bin/"findMUS"
+    (bin/"findMUS").write_env_script libexec/"findMUS",
+                                     MZN_STDLIB_DIR: Formula["minizinc"].opt_share/"minizinc"
   end
 
   test do
