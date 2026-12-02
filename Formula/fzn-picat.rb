@@ -1,11 +1,16 @@
 class FznPicat < Formula
   desc "FlatZinc solver based on the Picat Language SAT Engine"
-  homepage "http://picat-lang.org"
-  url "https://github.com/nfzhou/fzn_picat/archive/ccda772920580a9e188d6188adf586f83c4e8633.tar.gz"
-  version "3.7"
-  sha256 "b6ff4ef33b095c8e8e99ae93bd336cebc1e8b34c30bc94ee975d809de5d660ba"
+  homepage "https://github.com/hakank/fzn_picat_sat"
+  url "https://github.com/hakank/fzn_picat_sat/archive/72483c346295cad1374ac44276f7b297518c5a39.tar.gz"
+  version "3.9"
+  sha256 "e5380904f1fa1264f68bac1c987432f87ed5eb3d32d51e09025c03ca63233886"
   license "MPL-2.0"
-  head "https://github.com/nfzhou/fzn_picat.git", branch: "main"
+  head "https://github.com/hakank/fzn_picat_sat.git", branch: "main"
+
+  # Upstream has no tags, the version is the Picat version in the source.
+  livecheck do
+    skip "No version information available"
+  end
 
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
@@ -14,36 +19,53 @@ class FznPicat < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux: "a833234b1c6812e2c2c3641bccf2ebcc81c9fa1cb61f1658250a878d8abd66bc"
   end
 
-  depends_on "picat"
+  # The solver configuration and the MiniZinc library live in a separate repository.
+  resource "fzn_picat" do
+    url "https://github.com/nfzhou/fzn_picat/archive/a4baee3bbac1fb59b25506b8ee63cbc941868724.tar.gz"
+    sha256 "7f426fa4df3d572a07b8cec6d390600812c02936805b46914108148263110adf"
+  end
 
   def install
-    libexec.install "fzn_parser.pi", "fzn_tokenizer.pi", "fzn_picat_sat.pi"
-    (bin / "fzn-picat").write <<~EOS
-      #!/bin/bash
-      TMPDIR=$(mktemp -d -t fzn-picat.XXX) || exit 1
-      trap 'rm -rf "$TMPDIR"' EXIT
-      ln -s #{libexec}/*.pi $TMPDIR
-      #{HOMEBREW_PREFIX}/bin/picat $TMPDIR/fzn_picat_sat.pi "$@"
-    EOS
-
-    inreplace "picat.msc.in" do |s|
-      s.gsub!(/"executable":\s+"[^"]*"/, "\"executable\": \"#{bin}/fzn-picat\"")
-      s.gsub!(/"mznlib":\s+"[^"]*"/, "\"mznlib\": \"#{share}/minizinc/picat\"")
-      s.gsub!(/"version":\s+"[^"]*"/, "\"version\": \"#{version}\"")
+    makefile = OS.mac? ? "Makefile.fzn_picat_sat.mac" : "Makefile.fzn_picat_sat.linux64"
+    cd "emu" do
+      inreplace makefile do |s|
+        s.gsub! "/usr/bin/gcc", ENV.cc, audit_result: false
+        s.gsub! "/usr/bin/g++", ENV.cxx, audit_result: false
+      end
+      # Keep the optimisation levels of the upstream Makefile. With the default
+      # `-Os`, clang needs more than ten minutes for the emulator loop in `toam.c`.
+      if OS.mac?
+        ENV.O1
+        system "make", "-f", makefile, "toam.o"
+      end
+      ENV.O3
+      system "make", "-f", makefile
+      bin.install "fzn_picat_sat"
+      bin.install_symlink "fzn_picat_sat" => "fzn-picat"
     end
 
-    (share / "minizinc").mkpath
-    (share / "minizinc").install "mznlib" => "picat"
+    resource("fzn_picat").stage do
+      (share/"minizinc/picat").install Dir["mznlib/*"]
 
-    (share / "minizinc/solvers").mkpath
-    (share / "minizinc/solvers").install "picat.msc.in" => "picat.msc"
+      inreplace "picat.msc.in" do |s|
+        s.gsub! "EXECUTABLE_LOCATION", bin/"fzn-picat"
+        s.gsub! "MZNLIB_LOCATION", share/"minizinc/picat"
+        s.gsub!(/"version":\s*"[^"]*"/, "\"version\": \"#{version}\"")
+      end
+      (share/"minizinc/solvers").install "picat.msc.in" => "picat.msc"
+    end
   end
 
   test do
     (testpath/"test.fzn").write <<~EOS
-      var bool: x1;
+      var 1..3: x :: output_var;
+      var 1..3: y :: output_var;
+      constraint int_lt(x, y);
+      constraint int_eq(y, 2);
       solve satisfy;
     EOS
-    assert_match "----------", shell_output("#{bin}/fzn-picat test.fzn").strip
+    output = shell_output("#{bin}/fzn-picat test.fzn")
+    assert_match "x = 1;", output
+    assert_match "----------", output
   end
 end
