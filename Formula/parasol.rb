@@ -8,6 +8,7 @@ class Parasol < Formula
 
   depends_on "rust" => :build
   depends_on "minizinc"
+  depends_on "mzn2feat"
 
   def install
     system "cargo", "install", *std_cargo_args
@@ -21,16 +22,6 @@ class Parasol < Formula
     (share/"minizinc/solvers").install "minizinc/solvers/parasol.msc.template" => "parasol.msc"
   end
 
-  def caveats
-    <<~EOS
-      The default portfolio selector (`--ai simple`) and the `svc-*` selectors
-      need `fzn2feat` from https://github.com/CP-Unibo/mzn2feat on your PATH.
-      Homebrew does not provide it. Without it, use a static schedule:
-        parasol sso model.mzn --ai none --static-runtime 1 \\
-          --static-schedule #{opt_pkgshare}/static-schedules/example.csv
-    EOS
-  end
-
   test do
     (testpath/"test.mzn").write <<~EOS
       var 1..3: x;
@@ -38,6 +29,12 @@ class Parasol < Formula
       constraint x < y /\\ y = 2;
       solve satisfy;
     EOS
+
+    # The default selector extracts features with `fzn2feat` before it starts solvers.
+    output = shell_output("#{bin}/parasol sso test.mzn -p 1")
+    assert_match "x = 1;", output
+    assert_match "----------", output
+
     (testpath/"schedule.csv").write "org.gecode.gecode,1\n"
     output = shell_output("#{bin}/parasol sso test.mzn -p 1 --ai none " \
                           "--static-schedule schedule.csv --static-runtime 1")
