@@ -15,6 +15,7 @@ Or `brew tap dekker1/minizinc` and then `brew install <formula>`.
 - [FindMUS](https://gitlab.com/minizinc/FindMUS) - `brew install dekker1/minizinc/findmus`
 - [Geas](https://bitbucket.org/gkgange/geas) - `brew install dekker1/minizinc/geas`
 - [JaCoP](https://github.com/radsz/jacop/) - `brew install dekker1/minizinc/jacop`
+- [NuCS](https://github.com/yangeorget/nucs) - `brew install dekker1/minizinc/nucs`
 - [fzn-oscar-cbls](https://bitbucket.org/oscarlib/oscar/) - `brew install dekker1/minizinc/fzn-oscar-cbls`
 - [Parasol](https://github.com/Portfolio-Solver-Platform/parasol) - `brew install dekker1/minizinc/parasol`
   - A portfolio solver: it runs the other MiniZinc solvers that are installed.
