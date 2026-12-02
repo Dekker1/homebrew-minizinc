@@ -14,9 +14,9 @@ class Flatzingo < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "1ae28e62b4e1d57bf89c77342e7310dedff7ebc6453635b632fad65977dffd4a"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "4cdde4cde81a38a50451992bca98ece2aa944670ef6581b10589bbe97fc1a340"
+    manifest_sha256 "3e335397dcc18747e89a25be6f13810f51398da892f562a67349bbfe3e181ddd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "b0d8049d13b399066da70ce130bcd3d73a56aa4c3acbaef60e8b1fc41532d9fd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "25737d0dd7973d134a127e621b838288eb007f367b53500bb554c2cae241eff3"
   end
 
   depends_on "minizinc" => :test
