@@ -4,6 +4,7 @@ class Geas < Formula
   url "https://github.com/gkgange/geas.git",
     revision: "50147419443ea90bcf679f9bdd459bbe0be772f7"
   version "2023-09-06"
+  revision 1
   head "https://github.com/gkgange/geas.git", branch: "master"
 
   bottle do
@@ -40,8 +41,9 @@ class Geas < Formula
     bin.install "fzn/fzn_geas"
     lib.install "libgeas.a"
 
-    (share / "minizinc").mkpath
-    (share / "minizinc").install "fzn/mznlib" => "geas"
+    # `minizinc` in Homebrew core has its own `share/minizinc/geas` directory,
+    # so the library of this formula cannot use that path.
+    pkgshare.install "fzn/mznlib"
 
     (share / "minizinc/solvers").mkpath
     (share / "minizinc/solvers/geas.msc").write <<~EOS
@@ -50,7 +52,7 @@ class Geas < Formula
         "name": "Geas",
         "description": "Geas LCG solver",
         "version": "#{version}",
-        "mznlib": "#{share}/minizinc/geas",
+        "mznlib": "#{pkgshare}/mznlib",
         "executable": "#{bin}/fzn_geas",
         "tags": ["cp", "lcg", "int", "bool", "float"],
         "stdFlags": ["-a", "-f", "-n", "-r", "-s", "-t"],
