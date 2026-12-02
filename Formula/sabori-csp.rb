@@ -22,6 +22,7 @@ class SaboriCsp < Formula
 
   depends_on "bison" => :build
   depends_on "cmake" => :build
+  depends_on "minizinc" => :test
 
   uses_from_macos "flex" => :build
 
@@ -54,6 +55,17 @@ class SaboriCsp < Formula
     output = shell_output("#{bin}/fzn_sabori test.fzn")
     assert_match "x = 1;", output
     assert_match "----------", output
+
+    (testpath/"test.mzn").write <<~EOS
+      include "globals.mzn";
+      array[1..4] of var 1..4: q;
+      constraint all_different(q);
+      constraint all_different([q[i] + i | i in 1..4]);
+      constraint all_different([q[i] - i | i in 1..4]);
+      constraint q[1] = 2;
+      solve satisfy;
+    EOS
+    assert_match "q = [2, 4, 1, 3];", shell_output("minizinc --solver io.github.tofjw.sabori_csp test.mzn")
   end
 end
 

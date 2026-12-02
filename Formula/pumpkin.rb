@@ -13,6 +13,7 @@ class Pumpkin < Formula
   end
 
   depends_on "rust" => :build
+  depends_on "minizinc" => :test
 
   def install
     chdir "pumpkin-solver" do
@@ -37,5 +38,16 @@ class Pumpkin < Formula
       solve satisfy;
     EOS
     assert_equal "----------", shell_output("#{bin}/pumpkin-solver test.fzn").strip
+
+    (testpath/"test.mzn").write <<~EOS
+      include "globals.mzn";
+      array[1..4] of var 1..4: q;
+      constraint all_different(q);
+      constraint all_different([q[i] + i | i in 1..4]);
+      constraint all_different([q[i] - i | i in 1..4]);
+      constraint q[1] = 2;
+      solve satisfy;
+    EOS
+    assert_match "q = [2, 4, 1, 3];", shell_output("minizinc --solver nl.tudelft.algorithmics.pumpkin test.mzn")
   end
 end
