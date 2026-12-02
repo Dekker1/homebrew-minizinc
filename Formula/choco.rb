@@ -8,6 +8,12 @@ class Choco < Formula
   license "BSD-4-Clause"
   head "https://github.com/chocoteam/choco-solver.git", branch: "master"
 
+  # Upstream also has tags such as `mzn2020.6` and `choco-parsers-4.10.3.1`.
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
     manifest_sha256 "fbf217e1db716055723ca66d177aca3f66a9f504d988f05cfef183e711b85b27"
