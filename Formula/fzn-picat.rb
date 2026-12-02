@@ -14,9 +14,9 @@ class FznPicat < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "895d05aa3948e2a8286cb3ef6d0d7825737897aaf87868449a0979d9a73fe2e4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "a833234b1c6812e2c2c3641bccf2ebcc81c9fa1cb61f1658250a878d8abd66bc"
+    manifest_sha256 "c20508dd164738d66d66241d92a0d86bd5c4744d16d9d93cc369ab18fab63f12"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "9c3e4ca431361a974f65384cf40e09858f7449bca52e90740be6695e0c525db1"
+    sha256 cellar: :any,                 x86_64_linux: "00aa598fcdde629b2f480e4d7801bfb2c44767896b784f1620c8f4c176cf5a53"
   end
 
   # The solver configuration and the MiniZinc library live in a separate repository.
