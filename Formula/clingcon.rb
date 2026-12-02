@@ -4,6 +4,7 @@ class Clingcon < Formula
   url "https://github.com/potassco/clingcon/archive/refs/tags/v5.2.2.tar.gz"
   sha256 "0a8de42d7a0b7456b48bd40c2abcf5ba4cac7fe555430bf390e3c9609e9d729f"
   license "MIT"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
@@ -13,19 +14,15 @@ class Clingcon < Formula
   end
 
   depends_on "cmake" => :build
-  depends_on "python@3.12" => :build
   depends_on "clingo"
-
-  def python
-    deps.map(&:to_formula)
-        .find { |f| f.name.match?(/^python@\d\.\d+$/) }
-        .opt_libexec/"bin/python"
-  end
+  depends_on "python@3.15" # the same Python as the `clingo` module
 
   def install
-    site_packages = prefix/Language::Python.site_packages(python)
+    site_packages = prefix/Language::Python.site_packages(python3)
     system "cmake", "-S", ".", "-B", "build",
-           "-DPYCLINGCON_INSTALL_DIR=#{site_packages}/lib/python3.9/site-packages",
+           "-DPYCLINGCON_ENABLE=require",
+           "-DPython_EXECUTABLE=#{python3}",
+           "-DPYCLINGCON_INSTALL_DIR=#{site_packages}",
            *std_cmake_args
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
@@ -45,5 +42,7 @@ class Clingcon < Formula
 
     # clingcon exits with 10 when the program is satisfiable
     assert_match(/SATISFIABLE/, shell_output("#{bin}/clingcon queens.lp", 10).strip)
+
+    system python3, "-c", "import clingcon"
   end
 end
