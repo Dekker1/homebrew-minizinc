@@ -6,6 +6,13 @@ class Parasol < Formula
   license "MIT"
   head "https://github.com/Portfolio-Solver-Platform/parasol.git", branch: "main"
 
+  bottle do
+    root_url "https://ghcr.io/v2/dekker1/minizinc"
+    manifest_sha256 "a90e9a7b026f637debd080bc2cdd7b6941f3c59cde69e8597072a329ab6d7d34"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "a55482b6dfa424e74da0d965fb38cf7305a8c53d6e6dd368ea923868ef0faa7d"
+    sha256 cellar: :any,                 x86_64_linux: "f970790b89be8a821724f1acef8e7921a7cb90d861f9b273411c9097ad57845e"
+  end
+
   depends_on "rust" => :build
   depends_on "minizinc"
   depends_on "mzn2feat"
