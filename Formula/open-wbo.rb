@@ -7,6 +7,11 @@ class OpenWbo < Formula
   license "MIT"
   head "https://github.com/sat-group/open-wbo.git", branch: "master"
 
+  # Upstream has no tags. The formula pins a commit.
+  livecheck do
+    skip "No tagged releases"
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
     rebuild 1

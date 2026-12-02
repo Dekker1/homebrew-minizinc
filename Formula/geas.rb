@@ -7,6 +7,11 @@ class Geas < Formula
   revision 1
   head "https://github.com/gkgange/geas.git", branch: "master"
 
+  # Upstream has no tags. The formula pins a commit.
+  livecheck do
+    skip "No tagged releases"
+  end
+
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
     manifest_sha256 "a26d6cd62eeb35e93f561092be66d4e7403097d30465d529794e988f8cb878b5"
