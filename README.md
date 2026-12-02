@@ -16,9 +16,12 @@ Or `brew tap dekker1/minizinc` and then `brew install <formula>`.
 - [Geas](https://bitbucket.org/gkgange/geas) - `brew install dekker1/minizinc/geas`
 - [JaCoP](https://github.com/radsz/jacop/) - `brew install dekker1/minizinc/jacop`
 - [fzn-oscar-cbls](https://bitbucket.org/oscarlib/oscar/) - `brew install dekker1/minizinc/fzn-oscar-cbls`
-- [FZN Picat](https://github.com/nfzhou/fzn_picat) - `brew install dekker1/minizinc/fzn-picat`
-  - Note: this tap contains only the FlatZinc interface to [Picat](http://picat-lang.org), it depends on the Picat package in Hombebrew core.
+- [Parasol](https://github.com/Portfolio-Solver-Platform/parasol) - `brew install dekker1/minizinc/parasol`
+  - A portfolio solver: it runs the other MiniZinc solvers that are installed.
+- [Picat SAT](https://github.com/hakank/fzn_picat_sat) - `brew install dekker1/minizinc/fzn-picat`
+  - The compiled FlatZinc solver of [Picat](http://picat-lang.org), as used in the MiniZinc Challenge. It does not need the Picat package in Homebrew core.
 - [Pumpkin](https://github.com/ConSol-Lab/Pumpkin) - `brew install dekker1/minizinc/pumpkin`
+- [Sabori CSP](https://github.com/tofjw/sabori_csp) - `brew install dekker1/minizinc/sabori-csp`
 - [Yuck](https://github.com/informarte/yuck/) - `brew install dekker1/minizinc/yuck`
 
 
@@ -38,6 +41,8 @@ Or `brew tap dekker1/minizinc` and then `brew install <formula>`.
   - An answer set solver for constraint logic programs building upon the answer set solver Clingo.
 - [fzn2lp](https://github.com/potassco/fzn2lp) - `brew install dekker1/minizinc/fzn2lp`
   - A converter from FlatZinc into an ASP fact format.
+- [mzn2feat](https://github.com/CP-Unibo/mzn2feat) - `brew install dekker1/minizinc/mzn2feat`
+  - A feature extractor for MiniZinc, FlatZinc and XCSP models. Parasol uses it to select solvers.
 
 ## Documentation
 
