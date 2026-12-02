@@ -13,6 +13,13 @@ class Mzn2feat < Formula
     skip "No recent tagged releases"
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/dekker1/minizinc"
+    manifest_sha256 "0ee9ab13e31b4206af3dec766a26c4df76be6518273817c83ae3307fa45d5b0b"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "aa045397c04472bf1effcab1e05de4765509efaf289ef78e02cbe3e7c76e3dc3"
+    sha256 cellar: :any,                 x86_64_linux: "de57da852d607ec0aef8ec379c0f5b2b8eb8554ef2561cbe72de0e39f8cff8b2"
+  end
+
   depends_on "bison" => :build
   depends_on "minizinc"
   depends_on "python@3.13"
