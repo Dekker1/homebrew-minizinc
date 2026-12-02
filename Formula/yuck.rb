@@ -3,8 +3,9 @@ class Yuck < Formula
   homepage "https://github.com/informarte/yuck"
   url "https://github.com/informarte/yuck.git",
      tag:      "20260620",
-     revision: "1b4fb95b2e83d0c36512c97f6b5bbf5e4d0d0d9d"
+     revision: "aeef087cd8f64699663cb742fb560ebc47227202"
   license "MPL-2.0"
+  revision 1
   head "https://github.com/informarte/yuck.git", branch: "master"
 
   bottle do
@@ -14,6 +15,7 @@ class Yuck < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux: "30ebbce20ef1c9f39e93d50ed66638ad3bc782a7ff3f8663b2137121fd94f9a2"
   end
 
+  depends_on "minizinc" => :test
   depends_on "coreutils" # realpath in script
   depends_on "openjdk"
 
@@ -53,5 +55,16 @@ class Yuck < Formula
       solve satisfy;
     EOS
     assert_match "----------", shell_output("#{bin}/yuck test.fzn").strip
+
+    (testpath/"test.mzn").write <<~EOS
+      include "globals.mzn";
+      array[1..4] of var 1..4: q;
+      constraint all_different(q);
+      constraint all_different([q[i] + i | i in 1..4]);
+      constraint all_different([q[i] - i | i in 1..4]);
+      constraint q[1] = 2;
+      solve satisfy;
+    EOS
+    assert_match "q = [2, 4, 1, 3];", shell_output("minizinc --solver yuck test.mzn")
   end
 end
