@@ -13,6 +13,13 @@ class SaboriCsp < Formula
     regex(/^mznc(\d{8})(?:[._-]\d+)?$/i)
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/dekker1/minizinc"
+    manifest_sha256 "33df52b791d84d6785fb4d6b0a3287bf9a44f56aa52848eb5e531ce96b48c08e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "7b36c5f19b64fdb4a42a163091e108c0822a35e94e9af3839022c8bdc721d977"
+    sha256 cellar: :any,                 x86_64_linux: "4992c5e1dbece861163dbfa9e7955ef1515492f327fffb6e6a637b065b137714"
+  end
+
   depends_on "bison" => :build
   depends_on "cmake" => :build
 
