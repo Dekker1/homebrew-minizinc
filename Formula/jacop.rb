@@ -11,9 +11,9 @@ class Jacop < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "3d17e77c330a73ac148b1e5fa4bdb49416f9b344899fb1d939d39dcf7b3ecb3b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "73f9764cfd34f9f42ccc581e658dcb6fd4dee5faf8720bb4aa14355a0bf1c0e6"
+    manifest_sha256 "0119de80f267b4f2cddff6b6f3ca6931efd051df3b18548276a48f4608d9ac19"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "8a1da04a5c513e8ba7f66a548fb5160794790c8607ef29c930a1ba706df811b6"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "5a42fe4fb10c8baa4c965adb7eaa5d27fb01ca9c02ac0c488ff547ace99c4bfd"
   end
 
   depends_on "maven" => :build
