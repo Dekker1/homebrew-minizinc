@@ -18,10 +18,10 @@ class SaboriCsp < Formula
 
   uses_from_macos "flex" => :build
 
-  def install
-    # `alarm` needs this header on macOS, upstream only builds on Linux
-    inreplace "src/fzn/main.cpp", "#include <csignal>", "#include <csignal>\n#include <unistd.h>"
+  # `alarm` needs `unistd.h` on macOS, upstream only builds on Linux
+  patch :DATA
 
+  def install
     system "cmake", "-S", ".", "-B", "build", "-DBUILD_TESTS=OFF", *std_cmake_args
     system "cmake", "--build", "build"
     bin.install "build/src/fzn/fzn_sabori"
@@ -49,3 +49,17 @@ class SaboriCsp < Formula
     assert_match "----------", output
   end
 end
+
+__END__
+diff --git a/src/fzn/main.cpp b/src/fzn/main.cpp
+index fe4e257..cac8cdd 100644
+--- a/src/fzn/main.cpp
++++ b/src/fzn/main.cpp
+@@ -9,6 +9,7 @@
+ #include <optional>
+ #include <limits>
+ #include <csignal>
++#include <unistd.h>
+ #include <atomic>
+ #include <algorithm>
+ #include <iomanip>
