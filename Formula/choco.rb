@@ -16,9 +16,9 @@ class Choco < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
-    manifest_sha256 "fbf217e1db716055723ca66d177aca3f66a9f504d988f05cfef183e711b85b27"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "83dfdc5603604a1403305464cb6964554ec5db22bcdc4d988226509f640407ac"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "bc659fb5a886f0529b6eb1c7142261dc5cef703403b34316769b946b5afb651c"
+    manifest_sha256 "f08daabba2c1836a65cf85853f1307290b07791717426598b0cf827ec7ff414c"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "3eb3c5657e6465ca61dc4b3162250bfc7a96e31771ea5d2e0040d5582ae5473f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "2e8730090ccdf3f594a03b5a7aff7ad773b59abcb3ada7f1af9a18962ba5ac79"
   end
 
   depends_on "maven" => :build
