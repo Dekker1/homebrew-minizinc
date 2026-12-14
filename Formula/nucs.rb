@@ -3,8 +3,8 @@ class Nucs < Formula
 
   desc "Constraint solver written in Python with NumPy and Numba"
   homepage "https://github.com/yangeorget/nucs"
-  url "https://github.com/yangeorget/nucs/archive/refs/tags/v19.0.0.tar.gz"
-  sha256 "d909f9951be8199cf0dd0f15349dd5d611c02d66927798953dc57f84329b09bf"
+  url "https://github.com/yangeorget/nucs/archive/refs/tags/v20.0.0.tar.gz"
+  sha256 "b3b4b50eeba63ce8969498a2c0694c92429fc08db01399b6b8861487aecd842a"
   license "MIT"
   head "https://github.com/yangeorget/nucs.git", branch: "main"
 
@@ -42,13 +42,13 @@ class Nucs < Formula
   end
 
   resource "numba" do
-    url "https://files.pythonhosted.org/packages/4e/cd/e8280f9ffa30fea9fabc5341223701231fcc5d53a31f51419d42d4bec3a6/numba-0.68.0.tar.gz"
-    sha256 "8a781de54b980b98f43bff7f1093701b5f07c80d031c7cfa8a87493d8bf73f2d"
+    url "https://files.pythonhosted.org/packages/0f/a4/a60b14d955b898ce00d815dfe14435ae3b30c1dd2587aa0a172e92310cf8/numba-0.68.1.tar.gz"
+    sha256 "9de461812470173a14eeb7e0bbd27c897dffe835402a33861166842fc5f6ea57"
   end
 
   resource "numpy" do
-    url "https://files.pythonhosted.org/packages/13/01/11703282db468b85f6f7b8c7f22d058de5970d5c7e60a3a8aaa313c3de36/numpy-2.5.3.tar.gz"
-    sha256 "df2d5874ff183595a4ba404edd04f6bd9b5505c1d7708573f6a6c17489a67563"
+    url "https://files.pythonhosted.org/packages/95/b0/c7453d0b6e2073c3264468b106ee1563750cecc910965e67357e3698c83e/numpy-2.5.4.tar.gz"
+    sha256 "9a94cf751c9ad8ebaa835bcd3d40dacf8534ad086b88c38029b65123c7999d2a"
   end
 
   resource "pygments" do
