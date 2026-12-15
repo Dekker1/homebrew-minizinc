@@ -1,8 +1,8 @@
 class Findmus < Formula
   desc "Tool to find minimal unsatisfiable subsets of constraints in a MiniZinc instance"
   homepage "https://github.com/MiniZinc/FindMUS"
-  url "https://github.com/MiniZinc/FindMUS/archive/refs/tags/2.11.0.tar.gz"
-  sha256 "728dbc58fbd07885055c665826e176d16a09b1420b31c60efa2f0b3dff588544"
+  url "https://github.com/MiniZinc/FindMUS/archive/refs/tags/2.11.1.tar.gz"
+  sha256 "8795b6c785202dc7436d93a60f4078cac99adb17d3c028fa99cdc34bb18a35a0"
   license "MPL-2.0"
   head "https://github.com/MiniZinc/FindMUS.git", branch: "develop"
 
