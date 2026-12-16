@@ -3,8 +3,8 @@ class Nucs < Formula
 
   desc "Constraint solver written in Python with NumPy and Numba"
   homepage "https://github.com/yangeorget/nucs"
-  url "https://github.com/yangeorget/nucs/archive/refs/tags/v20.1.1.tar.gz"
-  sha256 "6a3769f8e6f9bd844da45b9b80ed02916ecd27a3146cebb607388b36fed4561e"
+  url "https://github.com/yangeorget/nucs/archive/refs/tags/v20.1.3.tar.gz"
+  sha256 "daba7bbe06b66f943fa4fe6d991348dbade137586b5cec816ee22bd5d6eda2de"
   license "MIT"
   head "https://github.com/yangeorget/nucs.git", branch: "main"
 
@@ -32,8 +32,8 @@ class Nucs < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "mdurl" do
