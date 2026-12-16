@@ -10,9 +10,9 @@ class Nucs < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
-    manifest_sha256 "cbfd5b07bc8b5590ad0d71dda539d7b3c248a17c8762d3c39fee9abf5f107c60"
-    sha256 cellar: :any, arm64_tahoe:  "1127e2b2acdd02e8f0adc5e06937af068d66cf324aedf4c731d862f851ae8b2b"
-    sha256 cellar: :any, x86_64_linux: "383116ca5bf964bf9afd7683949b60433821c455b5a29f70eb0771be1adcbd33"
+    manifest_sha256 "f201c670e9bc6afb26f6fea203b003dde2db98a6f5fadc50d2e475cea7565430"
+    sha256 cellar: :any, arm64_tahoe:  "1d0ad6985230967d0df3f30ee7b5455d469506af9aee2f773d05527715bbf19f"
+    sha256 cellar: :any, x86_64_linux: "ba27bf902e07cd0970a7510dcec167d96d4e75b08eeb7cbedc389a50ac42dc9d"
   end
 
   depends_on "cmake" => :build
