@@ -8,9 +8,9 @@ class Findmus < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/dekker1/minizinc"
-    manifest_sha256 "0964184dea00a940458e16a2f87ddc34983806de2bd545afa20be72e8747e779"
-    sha256 arm64_tahoe:  "b28f2ea8e297faf4be444d7165cb74734094dd87d89784ff01a4ad765efc42cd"
-    sha256 x86_64_linux: "da04637227d5592349feb8a445d22b639f8e6acd7db4b8e56e47ac69444c06a2"
+    manifest_sha256 "b3e5fbede6c491f3a99a51646443f180d6f8e5a00516dfefb23ee1acb98919f3"
+    sha256 arm64_tahoe:  "0767d3730820695c9cbafa516555e661a0d289353afa65af5ddeebd2fe7cc7f1"
+    sha256 x86_64_linux: "7d873d1a80b51550cc581d29ed35674296d5338b3e30afe9206282c43af9f5d7"
   end
 
   depends_on "cmake" => :build
