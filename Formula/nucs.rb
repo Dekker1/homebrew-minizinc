@@ -3,8 +3,8 @@ class Nucs < Formula
 
   desc "Constraint solver written in Python with NumPy and Numba"
   homepage "https://github.com/yangeorget/nucs"
-  url "https://github.com/yangeorget/nucs/archive/refs/tags/v20.1.3.tar.gz"
-  sha256 "daba7bbe06b66f943fa4fe6d991348dbade137586b5cec816ee22bd5d6eda2de"
+  url "https://github.com/yangeorget/nucs/archive/refs/tags/v20.2.0.tar.gz"
+  sha256 "ee60a2511de63a8df19dc84d6a495ddc58086d178c7d7559aaaf3a3eb91e7ad1"
   license "MIT"
   head "https://github.com/yangeorget/nucs.git", branch: "main"
 
